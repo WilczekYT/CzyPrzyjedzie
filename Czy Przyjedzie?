@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_e08a9f503f5ae7c82c9e056f73d2db9f {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+    <div style="position:fixed;top:10px;left:50%;transform:translateX(-50%);
+        z-index:9999;background:rgba(0,0,0,.6);color:white;padding:10px 20px;
+        border-radius:12px;font-size:18px;font-weight:bold;">
+        🚍 ZTM Poznań – Pojazdy na żywo
+    </div>
+    
+    <div style="position:fixed;bottom:20px;left:20px;z-index:9999;
+        background:rgba(255,255,255,.85);padding:10px 14px;border-radius:8px;
+        font-size:14px;">
+        <b>Legenda:</b><br>
+        <span style="color:#007bff;">●</span> Tramwaje<br>
+        <span style="color:#28a745;">●</span> Autobusy
+    </div>
+    
+            <div class="folium-map" id="map_e08a9f503f5ae7c82c9e056f73d2db9f" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_e08a9f503f5ae7c82c9e056f73d2db9f = L.map(
+                "map_e08a9f503f5ae7c82c9e056f73d2db9f",
+                {
+                    center: [52.4064, 16.9252],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_c580d34ec113498c377b23d9a7ac8cea = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_c580d34ec113498c377b23d9a7ac8cea.addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var marker_416e1b67fa7a6140bfd18778b77e79a3 = L.marker(
+                [52.493160247802734, 16.756019592285156],
+                {
+}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var div_icon_28d3426c3104d3d05b92b1b3c02447e8 = L.divIcon({
+  "html": "\n        \u003cdiv style=\"background:#28a745;border-radius:50%;width:16px;height:16px;\n             border:2px solid white;\"\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_1d697d0545de8153aeb78ef1900b5d15 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_92e6e275dc6ef9f7a7c480efbf3f5127 = $(`<div id="html_92e6e275dc6ef9f7a7c480efbf3f5127" style="width: 100.0%; height: 100.0%;"><b>Linia:</b> 833<br><b>Typ:</b> bus<br><b>Pojazd:</b> 8319<br><b>Prędkość:</b> brak<br><b>Opóźnienie:</b> -49 min<br><b>Czas:</b> 03:18:20</div>`)[0];
+                popup_1d697d0545de8153aeb78ef1900b5d15.setContent(html_92e6e275dc6ef9f7a7c480efbf3f5127);
+            
+        
+
+        marker_416e1b67fa7a6140bfd18778b77e79a3.bindPopup(popup_1d697d0545de8153aeb78ef1900b5d15)
+        ;
+
+        
+    
+    
+            marker_416e1b67fa7a6140bfd18778b77e79a3.bindTooltip(
+                `<div>
+                     Linia 833 (bus)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_416e1b67fa7a6140bfd18778b77e79a3.setIcon(div_icon_28d3426c3104d3d05b92b1b3c02447e8);
+            
+    
+            var poly_line_411c59722bfb4a0ee361087233782ace = L.polyline(
+                [[52.493160247802734, 16.756010055541992], [52.493160247802734, 16.756019592285156], [52.493160247802734, 16.756019592285156], [52.493160247802734, 16.756019592285156], [52.493160247802734, 16.756019592285156]],
+                {"bubblingMouseEvents": true, "color": "#28a745", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#28a745", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var marker_b760d0115b71f7efc683e9923f8929f5 = L.marker(
+                [52.587249755859375, 17.00946044921875],
+                {
+}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var div_icon_1b1b33927e7763b07c620d6632f9ece0 = L.divIcon({
+  "html": "\n        \u003cdiv style=\"background:#28a745;border-radius:50%;width:16px;height:16px;\n             border:2px solid white;\"\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_076f92460364099bd4345ab20b2084a9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7469670a57933c4e4cf3604ba394b3a1 = $(`<div id="html_7469670a57933c4e4cf3604ba394b3a1" style="width: 100.0%; height: 100.0%;"><b>Linia:</b> 342<br><b>Typ:</b> bus<br><b>Pojazd:</b> 3005<br><b>Prędkość:</b> brak<br><b>Opóźnienie:</b> -32 min<br><b>Czas:</b> 03:18:20</div>`)[0];
+                popup_076f92460364099bd4345ab20b2084a9.setContent(html_7469670a57933c4e4cf3604ba394b3a1);
+            
+        
+
+        marker_b760d0115b71f7efc683e9923f8929f5.bindPopup(popup_076f92460364099bd4345ab20b2084a9)
+        ;
+
+        
+    
+    
+            marker_b760d0115b71f7efc683e9923f8929f5.bindTooltip(
+                `<div>
+                     Linia 342 (bus)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b760d0115b71f7efc683e9923f8929f5.setIcon(div_icon_1b1b33927e7763b07c620d6632f9ece0);
+            
+    
+            var poly_line_314c590eb9d310105a1644007a3b9d6d = L.polyline(
+                [[52.587249755859375, 17.009450912475586], [52.587249755859375, 17.009450912475586], [52.587249755859375, 17.009450912475586], [52.587249755859375, 17.009450912475586], [52.587249755859375, 17.00946044921875]],
+                {"bubblingMouseEvents": true, "color": "#28a745", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#28a745", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var marker_1b7d00d465b0302b0ad14b96f881c3d9 = L.marker(
+                [52.44353103637695, 16.91986083984375],
+                {
+}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var div_icon_0e60524e91037d57ea53a5e32fa203af = L.divIcon({
+  "html": "\n        \u003cdiv style=\"background:#28a745;border-radius:50%;width:16px;height:16px;\n             border:2px solid white;\"\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_8952bd25e02740bf0d0cc6a46f865ab7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a7cf557573623521f39ae182d4778df9 = $(`<div id="html_a7cf557573623521f39ae182d4778df9" style="width: 100.0%; height: 100.0%;"><b>Linia:</b> 201<br><b>Typ:</b> bus<br><b>Pojazd:</b> 501<br><b>Prędkość:</b> brak<br><b>Opóźnienie:</b> 1 min<br><b>Czas:</b> 03:18:20</div>`)[0];
+                popup_8952bd25e02740bf0d0cc6a46f865ab7.setContent(html_a7cf557573623521f39ae182d4778df9);
+            
+        
+
+        marker_1b7d00d465b0302b0ad14b96f881c3d9.bindPopup(popup_8952bd25e02740bf0d0cc6a46f865ab7)
+        ;
+
+        
+    
+    
+            marker_1b7d00d465b0302b0ad14b96f881c3d9.bindTooltip(
+                `<div>
+                     Linia 201 (bus)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1b7d00d465b0302b0ad14b96f881c3d9.setIcon(div_icon_0e60524e91037d57ea53a5e32fa203af);
+            
+    
+            var poly_line_47951571d09f93969f8fb1a11aa66589 = L.polyline(
+                [[52.451820373535156, 16.919410705566406], [52.45058822631836, 16.919469833374023], [52.45058059692383, 16.91946029663086], [52.44816970825195, 16.919599533081055], [52.44353103637695, 16.91986083984375]],
+                {"bubblingMouseEvents": true, "color": "#28a745", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#28a745", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var marker_1b5defe2f1b49184e56dc4e609e24ccc = L.marker(
+                [52.38071823120117, 16.861949920654297],
+                {
+}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var div_icon_bb7adc083b2494e4ca875b0df5d141fd = L.divIcon({
+  "html": "\n        \u003cdiv style=\"background:#28a745;border-radius:50%;width:16px;height:16px;\n             border:2px solid white;\"\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_9a42728ccd0b2f5f14f1532c34e41ef6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ac64c9436e320b1c0c130d84fd54a122 = $(`<div id="html_ac64c9436e320b1c0c130d84fd54a122" style="width: 100.0%; height: 100.0%;"><b>Linia:</b> 212<br><b>Typ:</b> bus<br><b>Pojazd:</b> 1643<br><b>Prędkość:</b> brak<br><b>Opóźnienie:</b> 168 min<br><b>Czas:</b> 03:18:20</div>`)[0];
+                popup_9a42728ccd0b2f5f14f1532c34e41ef6.setContent(html_ac64c9436e320b1c0c130d84fd54a122);
+            
+        
+
+        marker_1b5defe2f1b49184e56dc4e609e24ccc.bindPopup(popup_9a42728ccd0b2f5f14f1532c34e41ef6)
+        ;
+
+        
+    
+    
+            marker_1b5defe2f1b49184e56dc4e609e24ccc.bindTooltip(
+                `<div>
+                     Linia 212 (bus)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1b5defe2f1b49184e56dc4e609e24ccc.setIcon(div_icon_bb7adc083b2494e4ca875b0df5d141fd);
+            
+    
+            var poly_line_2548b1da2e253268652a294cafbf9092 = L.polyline(
+                [[52.38071823120117, 16.861949920654297], [52.38071823120117, 16.861949920654297], [52.38071823120117, 16.861949920654297], [52.38071823120117, 16.861949920654297], [52.38071823120117, 16.861949920654297]],
+                {"bubblingMouseEvents": true, "color": "#28a745", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#28a745", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var marker_a6cce0d15248adf4e8cc18d4db47a042 = L.marker(
+                [52.38663864135742, 16.976449966430664],
+                {
+}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var div_icon_f33f5fd8a036e42f227a0a725bf13ab6 = L.divIcon({
+  "html": "\n        \u003cdiv style=\"background:#28a745;border-radius:50%;width:16px;height:16px;\n             border:2px solid white;\"\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_fd4d8a56d75ea7fd858fb6f3bdc3c3bc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_83d83524dc035c4601ae0dd864af1cf6 = $(`<div id="html_83d83524dc035c4601ae0dd864af1cf6" style="width: 100.0%; height: 100.0%;"><b>Linia:</b> 201<br><b>Typ:</b> bus<br><b>Pojazd:</b> 521<br><b>Prędkość:</b> brak<br><b>Opóźnienie:</b> 1 min<br><b>Czas:</b> 03:18:20</div>`)[0];
+                popup_fd4d8a56d75ea7fd858fb6f3bdc3c3bc.setContent(html_83d83524dc035c4601ae0dd864af1cf6);
+            
+        
+
+        marker_a6cce0d15248adf4e8cc18d4db47a042.bindPopup(popup_fd4d8a56d75ea7fd858fb6f3bdc3c3bc)
+        ;
+
+        
+    
+    
+            marker_a6cce0d15248adf4e8cc18d4db47a042.bindTooltip(
+                `<div>
+                     Linia 201 (bus)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a6cce0d15248adf4e8cc18d4db47a042.setIcon(div_icon_f33f5fd8a036e42f227a0a725bf13ab6);
+            
+    
+            var poly_line_e1dbbe54434c13191b7fb7a35e923a7c = L.polyline(
+                [[52.392250061035156, 16.972620010375977], [52.39044952392578, 16.97709083557129], [52.389549255371094, 16.97827911376953], [52.388328552246094, 16.978179931640625], [52.38663864135742, 16.976449966430664]],
+                {"bubblingMouseEvents": true, "color": "#28a745", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#28a745", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var marker_89291a3c3fdefead02bc6ec959be718d = L.marker(
+                [52.46451187133789, 16.91777992248535],
+                {
+}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var div_icon_01667d76cc6d1c9e104d29d9d40d29a2 = L.divIcon({
+  "html": "\n        \u003cdiv style=\"background:#28a745;border-radius:50%;width:16px;height:16px;\n             border:2px solid white;\"\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_2673cea53a21e811a047819bf8283217 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b17aa6cef35a0648db9479904e3689a1 = $(`<div id="html_b17aa6cef35a0648db9479904e3689a1" style="width: 100.0%; height: 100.0%;"><b>Linia:</b> 201<br><b>Typ:</b> bus<br><b>Pojazd:</b> 522<br><b>Prędkość:</b> brak<br><b>Opóźnienie:</b> -26 min<br><b>Czas:</b> 03:18:25</div>`)[0];
+                popup_2673cea53a21e811a047819bf8283217.setContent(html_b17aa6cef35a0648db9479904e3689a1);
+            
+        
+
+        marker_89291a3c3fdefead02bc6ec959be718d.bindPopup(popup_2673cea53a21e811a047819bf8283217)
+        ;
+
+        
+    
+    
+            marker_89291a3c3fdefead02bc6ec959be718d.bindTooltip(
+                `<div>
+                     Linia 201 (bus)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_89291a3c3fdefead02bc6ec959be718d.setIcon(div_icon_01667d76cc6d1c9e104d29d9d40d29a2);
+            
+    
+            var poly_line_f1546939b6327b0ca1901ccedc35b09e = L.polyline(
+                [[52.464500427246094, 16.91777992248535], [52.46451187133789, 16.91777992248535], [52.46451187133789, 16.91777992248535], [52.46451187133789, 16.91777992248535], [52.46451187133789, 16.91777992248535]],
+                {"bubblingMouseEvents": true, "color": "#28a745", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#28a745", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var marker_d42a4c3ba1b71abf4d85fef89f243c5c = L.marker(
+                [52.40665817260742, 16.9295597076416],
+                {
+}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var div_icon_e1ee628000403d715b3f79f7d6ea14ef = L.divIcon({
+  "html": "\n        \u003cdiv style=\"background:#28a745;border-radius:50%;width:16px;height:16px;\n             border:2px solid white;\"\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_d7aa6b716dd8056e946d4b3da9ab8b17 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_416dc8f8c569ed3bd0c702c91cccfbe6 = $(`<div id="html_416dc8f8c569ed3bd0c702c91cccfbe6" style="width: 100.0%; height: 100.0%;"><b>Linia:</b> 201<br><b>Typ:</b> bus<br><b>Pojazd:</b> 552<br><b>Prędkość:</b> brak<br><b>Opóźnienie:</b> -1 min<br><b>Czas:</b> 03:18:10</div>`)[0];
+                popup_d7aa6b716dd8056e946d4b3da9ab8b17.setContent(html_416dc8f8c569ed3bd0c702c91cccfbe6);
+            
+        
+
+        marker_d42a4c3ba1b71abf4d85fef89f243c5c.bindPopup(popup_d7aa6b716dd8056e946d4b3da9ab8b17)
+        ;
+
+        
+    
+    
+            marker_d42a4c3ba1b71abf4d85fef89f243c5c.bindTooltip(
+                `<div>
+                     Linia 201 (bus)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d42a4c3ba1b71abf4d85fef89f243c5c.setIcon(div_icon_e1ee628000403d715b3f79f7d6ea14ef);
+            
+    
+            var poly_line_f177f975333a9b69d1d531cf5a9847bc = L.polyline(
+                [[52.40439987182617, 16.936870574951172], [52.40528869628906, 16.93337059020996], [52.4056510925293, 16.932170867919922], [52.40581130981445, 16.931459426879883], [52.40665817260742, 16.9295597076416]],
+                {"bubblingMouseEvents": true, "color": "#28a745", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#28a745", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var marker_da3bfd513926f61d1788f626e40cb261 = L.marker(
+                [52.37900924682617, 16.973480224609375],
+                {
+}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var div_icon_45f78b4bc530202e702b1ceddea0e247 = L.divIcon({
+  "html": "\n        \u003cdiv style=\"background:#28a745;border-radius:50%;width:16px;height:16px;\n             border:2px solid white;\"\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_b94c2fee41f86070f4fd39e7d508d2a2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_38614bb3ba8b464e06549d8cad254a65 = $(`<div id="html_38614bb3ba8b464e06549d8cad254a65" style="width: 100.0%; height: 100.0%;"><b>Linia:</b> 218<br><b>Typ:</b> bus<br><b>Pojazd:</b> 1861<br><b>Prędkość:</b> brak<br><b>Opóźnienie:</b> 57 min<br><b>Czas:</b> 03:18:25</div>`)[0];
+                popup_b94c2fee41f86070f4fd39e7d508d2a2.setContent(html_38614bb3ba8b464e06549d8cad254a65);
+            
+        
+
+        marker_da3bfd513926f61d1788f626e40cb261.bindPopup(popup_b94c2fee41f86070f4fd39e7d508d2a2)
+        ;
+
+        
+    
+    
+            marker_da3bfd513926f61d1788f626e40cb261.bindTooltip(
+                `<div>
+                     Linia 218 (bus)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_da3bfd513926f61d1788f626e40cb261.setIcon(div_icon_45f78b4bc530202e702b1ceddea0e247);
+            
+    
+            var poly_line_dfaad82094ef88e52263c8e5bb33986e = L.polyline(
+                [[52.37812042236328, 16.956850051879883], [52.37615966796875, 16.959999084472656], [52.37501907348633, 16.964599609375], [52.376399993896484, 16.96776008605957], [52.37900924682617, 16.973480224609375]],
+                {"bubblingMouseEvents": true, "color": "#28a745", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#28a745", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var marker_08e83155089cd463d2cd776ed5809ea0 = L.marker(
+                [52.32878875732422, 16.93943977355957],
+                {
+}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var div_icon_f16fc0dbbdca0ecf4f6e68eed420a667 = L.divIcon({
+  "html": "\n        \u003cdiv style=\"background:#28a745;border-radius:50%;width:16px;height:16px;\n             border:2px solid white;\"\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_b8e2fb2407f4b17b525502e8bd116ca9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c15e385e63e34770ed5d97bbc0374084 = $(`<div id="html_c15e385e63e34770ed5d97bbc0374084" style="width: 100.0%; height: 100.0%;"><b>Linia:</b> 221<br><b>Typ:</b> bus<br><b>Pojazd:</b> 1502<br><b>Prędkość:</b> brak<br><b>Opóźnienie:</b> 62 min<br><b>Czas:</b> 03:18:20</div>`)[0];
+                popup_b8e2fb2407f4b17b525502e8bd116ca9.setContent(html_c15e385e63e34770ed5d97bbc0374084);
+            
+        
+
+        marker_08e83155089cd463d2cd776ed5809ea0.bindPopup(popup_b8e2fb2407f4b17b525502e8bd116ca9)
+        ;
+
+        
+    
+    
+            marker_08e83155089cd463d2cd776ed5809ea0.bindTooltip(
+                `<div>
+                     Linia 221 (bus)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_08e83155089cd463d2cd776ed5809ea0.setIcon(div_icon_f16fc0dbbdca0ecf4f6e68eed420a667);
+            
+    
+            var poly_line_b0e68cdbd80122bddad6703f2fcdf77e = L.polyline(
+                [[52.31903839111328, 16.95265007019043], [52.321571350097656, 16.94831085205078], [52.32332992553711, 16.946380615234375], [52.32622146606445, 16.942760467529297], [52.32878875732422, 16.93943977355957]],
+                {"bubblingMouseEvents": true, "color": "#28a745", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#28a745", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var marker_6912ffbf7d4f8a1a18411a2fa1226da2 = L.marker(
+                [52.4168815612793, 16.938379287719727],
+                {
+}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var div_icon_dd2ec69bf9af9f3179613ea1db7e57dc = L.divIcon({
+  "html": "\n        \u003cdiv style=\"background:#28a745;border-radius:50%;width:16px;height:16px;\n             border:2px solid white;\"\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_1bdbd109e4431edcb0b0552c73c82188 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0f03d9bd63d995cb2155c1225dab6ee1 = $(`<div id="html_0f03d9bd63d995cb2155c1225dab6ee1" style="width: 100.0%; height: 100.0%;"><b>Linia:</b> 221<br><b>Typ:</b> bus<br><b>Pojazd:</b> 1458<br><b>Prędkość:</b> brak<br><b>Opóźnienie:</b> 9 min<br><b>Czas:</b> 03:18:25</div>`)[0];
+                popup_1bdbd109e4431edcb0b0552c73c82188.setContent(html_0f03d9bd63d995cb2155c1225dab6ee1);
+            
+        
+
+        marker_6912ffbf7d4f8a1a18411a2fa1226da2.bindPopup(popup_1bdbd109e4431edcb0b0552c73c82188)
+        ;
+
+        
+    
+    
+            marker_6912ffbf7d4f8a1a18411a2fa1226da2.bindTooltip(
+                `<div>
+                     Linia 221 (bus)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6912ffbf7d4f8a1a18411a2fa1226da2.setIcon(div_icon_dd2ec69bf9af9f3179613ea1db7e57dc);
+            
+    
+            var poly_line_58bca471f331926e4b8cafa2e2d37014 = L.polyline(
+                [[52.4168815612793, 16.938379287719727], [52.4168815612793, 16.938379287719727], [52.4168815612793, 16.938379287719727], [52.4168815612793, 16.938379287719727]],
+                {"bubblingMouseEvents": true, "color": "#28a745", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#28a745", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var marker_adb1432e63c5b82032667df1a1992029 = L.marker(
+                [52.39133834838867, 16.895660400390625],
+                {
+}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var div_icon_eef2d9ddf0757939302ac8e7a1fe8930 = L.divIcon({
+  "html": "\n        \u003cdiv style=\"background:#28a745;border-radius:50%;width:16px;height:16px;\n             border:2px solid white;\"\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_2832690a6d8e6089fec2cfe4015992fb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_98917bd6d6f2cd0e681b3147ee59f86c = $(`<div id="html_98917bd6d6f2cd0e681b3147ee59f86c" style="width: 100.0%; height: 100.0%;"><b>Linia:</b> 223<br><b>Typ:</b> bus<br><b>Pojazd:</b> 1455<br><b>Prędkość:</b> brak<br><b>Opóźnienie:</b> -31 min<br><b>Czas:</b> 03:18:10</div>`)[0];
+                popup_2832690a6d8e6089fec2cfe4015992fb.setContent(html_98917bd6d6f2cd0e681b3147ee59f86c);
+            
+        
+
+        marker_adb1432e63c5b82032667df1a1992029.bindPopup(popup_2832690a6d8e6089fec2cfe4015992fb)
+        ;
+
+        
+    
+    
+            marker_adb1432e63c5b82032667df1a1992029.bindTooltip(
+                `<div>
+                     Linia 223 (bus)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_adb1432e63c5b82032667df1a1992029.setIcon(div_icon_eef2d9ddf0757939302ac8e7a1fe8930);
+            
+    
+            var poly_line_33c152e0bf462a00260685c02ca70d37 = L.polyline(
+                [[52.387840270996094, 16.891700744628906], [52.38972854614258, 16.893789291381836], [52.39054870605469, 16.894590377807617], [52.39067077636719, 16.894760131835938], [52.39133834838867, 16.895660400390625]],
+                {"bubblingMouseEvents": true, "color": "#28a745", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#28a745", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var marker_e14fc2e493dc9a25763a701fe2365dc3 = L.marker(
+                [52.34477996826172, 16.853219985961914],
+                {
+}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var div_icon_39d6907377622f0fc036e47836214369 = L.divIcon({
+  "html": "\n        \u003cdiv style=\"background:#28a745;border-radius:50%;width:16px;height:16px;\n             border:2px solid white;\"\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_db6a6578c47879a7f02b7daa97ee46cb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_526abcb1a3245d23bcc264be197c29bd = $(`<div id="html_526abcb1a3245d23bcc264be197c29bd" style="width: 100.0%; height: 100.0%;"><b>Linia:</b> 215<br><b>Typ:</b> bus<br><b>Pojazd:</b> 1865<br><b>Prędkość:</b> brak<br><b>Opóźnienie:</b> 116 min<br><b>Czas:</b> 03:18:25</div>`)[0];
+                popup_db6a6578c47879a7f02b7daa97ee46cb.setContent(html_526abcb1a3245d23bcc264be197c29bd);
+            
+        
+
+        marker_e14fc2e493dc9a25763a701fe2365dc3.bindPopup(popup_db6a6578c47879a7f02b7daa97ee46cb)
+        ;
+
+        
+    
+    
+            marker_e14fc2e493dc9a25763a701fe2365dc3.bindTooltip(
+                `<div>
+                     Linia 215 (bus)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e14fc2e493dc9a25763a701fe2365dc3.setIcon(div_icon_39d6907377622f0fc036e47836214369);
+            
+    
+            var poly_line_81fbfc89566cd99bbb453f14d732eb42 = L.polyline(
+                [[52.34238052368164, 16.857519149780273], [52.342159271240234, 16.852310180664062], [52.34280014038086, 16.849889755249023], [52.34461975097656, 16.84929084777832], [52.34477996826172, 16.853219985961914]],
+                {"bubblingMouseEvents": true, "color": "#28a745", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#28a745", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var marker_50e8661fd8d20f7a6c4bbf2c14da9b70 = L.marker(
+                [52.35715866088867, 16.883769989013672],
+                {
+}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var div_icon_24f47ad5020d12035e300e1ef46d0cd1 = L.divIcon({
+  "html": "\n        \u003cdiv style=\"background:#28a745;border-radius:50%;width:16px;height:16px;\n             border:2px solid white;\"\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_755f2e73227347fcddd4d4ecf782f11a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6a6d3621432e4797819d8dfc67f4ff06 = $(`<div id="html_6a6d3621432e4797819d8dfc67f4ff06" style="width: 100.0%; height: 100.0%;"><b>Linia:</b> 213<br><b>Typ:</b> bus<br><b>Pojazd:</b> 1681<br><b>Prędkość:</b> brak<br><b>Opóźnienie:</b> 60 min<br><b>Czas:</b> 03:18:15</div>`)[0];
+                popup_755f2e73227347fcddd4d4ecf782f11a.setContent(html_6a6d3621432e4797819d8dfc67f4ff06);
+            
+        
+
+        marker_50e8661fd8d20f7a6c4bbf2c14da9b70.bindPopup(popup_755f2e73227347fcddd4d4ecf782f11a)
+        ;
+
+        
+    
+    
+            marker_50e8661fd8d20f7a6c4bbf2c14da9b70.bindTooltip(
+                `<div>
+                     Linia 213 (bus)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_50e8661fd8d20f7a6c4bbf2c14da9b70.setIcon(div_icon_24f47ad5020d12035e300e1ef46d0cd1);
+            
+    
+            var poly_line_545582e7a5b1adf27b05ee12d2f33ea3 = L.polyline(
+                [[52.36817932128906, 16.8770694732666], [52.36460876464844, 16.878530502319336], [52.362918853759766, 16.879230499267578], [52.35906982421875, 16.881410598754883], [52.35715866088867, 16.883769989013672]],
+                {"bubblingMouseEvents": true, "color": "#28a745", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#28a745", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var marker_ff28f380e2d7818f017c95be8e00a773 = L.marker(
+                [52.40983963012695, 16.991540908813477],
+                {
+}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var div_icon_4299a4e1f3becf55b3e691840293fe9f = L.divIcon({
+  "html": "\n        \u003cdiv style=\"background:#28a745;border-radius:50%;width:16px;height:16px;\n             border:2px solid white;\"\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_a28289d5743189b87a9637e87641269f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8d609f7b30fd5ff113c50ce106e8fb7f = $(`<div id="html_8d609f7b30fd5ff113c50ce106e8fb7f" style="width: 100.0%; height: 100.0%;"><b>Linia:</b> 213<br><b>Typ:</b> bus<br><b>Pojazd:</b> 1460<br><b>Prędkość:</b> brak<br><b>Opóźnienie:</b> -1 min<br><b>Czas:</b> 03:18:25</div>`)[0];
+                popup_a28289d5743189b87a9637e87641269f.setContent(html_8d609f7b30fd5ff113c50ce106e8fb7f);
+            
+        
+
+        marker_ff28f380e2d7818f017c95be8e00a773.bindPopup(popup_a28289d5743189b87a9637e87641269f)
+        ;
+
+        
+    
+    
+            marker_ff28f380e2d7818f017c95be8e00a773.bindTooltip(
+                `<div>
+                     Linia 213 (bus)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ff28f380e2d7818f017c95be8e00a773.setIcon(div_icon_4299a4e1f3becf55b3e691840293fe9f);
+            
+    
+            var poly_line_cce275d45bbfcdb5fc0ebb4af469cb08 = L.polyline(
+                [[52.40916061401367, 16.97035026550293], [52.40940856933594, 16.977420806884766], [52.40953063964844, 16.98089027404785], [52.40974044799805, 16.986400604248047], [52.40983963012695, 16.991540908813477]],
+                {"bubblingMouseEvents": true, "color": "#28a745", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#28a745", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var marker_09929c1bdf2109d7bdd1d8f705b0a2a6 = L.marker(
+                [52.39168930053711, 16.985429763793945],
+                {
+}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var div_icon_dc4ff09ea1ceaa09e64fe6a52ebe91b8 = L.divIcon({
+  "html": "\n        \u003cdiv style=\"background:#28a745;border-radius:50%;width:16px;height:16px;\n             border:2px solid white;\"\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_dd4bb19ed10eb36ec9bb40aecf8e13fd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2e916a5e4a6dba7c8229e7bca8c7bbc9 = $(`<div id="html_2e916a5e4a6dba7c8229e7bca8c7bbc9" style="width: 100.0%; height: 100.0%;"><b>Linia:</b> 212<br><b>Typ:</b> bus<br><b>Pojazd:</b> 1462<br><b>Prędkość:</b> brak<br><b>Opóźnienie:</b> brak danych min<br><b>Czas:</b> 03:18:25</div>`)[0];
+                popup_dd4bb19ed10eb36ec9bb40aecf8e13fd.setContent(html_2e916a5e4a6dba7c8229e7bca8c7bbc9);
+            
+        
+
+        marker_09929c1bdf2109d7bdd1d8f705b0a2a6.bindPopup(popup_dd4bb19ed10eb36ec9bb40aecf8e13fd)
+        ;
+
+        
+    
+    
+            marker_09929c1bdf2109d7bdd1d8f705b0a2a6.bindTooltip(
+                `<div>
+                     Linia 212 (bus)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_09929c1bdf2109d7bdd1d8f705b0a2a6.setIcon(div_icon_dc4ff09ea1ceaa09e64fe6a52ebe91b8);
+            
+    
+            var poly_line_a5d0117840ddbc04747d27cd09b3b3b0 = L.polyline(
+                [[52.39194869995117, 16.9732608795166], [52.38948059082031, 16.97726058959961], [52.389068603515625, 16.979129791259766], [52.39223861694336, 16.98065948486328], [52.39168930053711, 16.985429763793945]],
+                {"bubblingMouseEvents": true, "color": "#28a745", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#28a745", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var marker_e29a23879b2763d5523f34b65ebb5637 = L.marker(
+                [52.42552185058594, 16.919719696044922],
+                {
+}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var div_icon_e87fac7273491e3f3c053b34e5170daf = L.divIcon({
+  "html": "\n        \u003cdiv style=\"background:#28a745;border-radius:50%;width:16px;height:16px;\n             border:2px solid white;\"\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_c0cb4d5cc6ce5c2267d21fb8958e0d03 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1f431dd441c1004f25719a28d44c4d47 = $(`<div id="html_1f431dd441c1004f25719a28d44c4d47" style="width: 100.0%; height: 100.0%;"><b>Linia:</b> 218<br><b>Typ:</b> bus<br><b>Pojazd:</b> 1857<br><b>Prędkość:</b> brak<br><b>Opóźnienie:</b> 28 min<br><b>Czas:</b> 03:18:25</div>`)[0];
+                popup_c0cb4d5cc6ce5c2267d21fb8958e0d03.setContent(html_1f431dd441c1004f25719a28d44c4d47);
+            
+        
+
+        marker_e29a23879b2763d5523f34b65ebb5637.bindPopup(popup_c0cb4d5cc6ce5c2267d21fb8958e0d03)
+        ;
+
+        
+    
+    
+            marker_e29a23879b2763d5523f34b65ebb5637.bindTooltip(
+                `<div>
+                     Linia 218 (bus)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e29a23879b2763d5523f34b65ebb5637.setIcon(div_icon_e87fac7273491e3f3c053b34e5170daf);
+            
+    
+            var poly_line_131693b935959959e63023c714dc9bf1 = L.polyline(
+                [[52.430721282958984, 16.930959701538086], [52.43014144897461, 16.92844009399414], [52.42802810668945, 16.924549102783203], [52.42720031738281, 16.921829223632812], [52.42552185058594, 16.919719696044922]],
+                {"bubblingMouseEvents": true, "color": "#28a745", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#28a745", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var marker_a70e2f8738fd7bdfb0df396ab8851106 = L.marker(
+                [52.39765930175781, 16.90130043029785],
+                {
+}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var div_icon_f5188b4674e939e11179081f0161e044 = L.divIcon({
+  "html": "\n        \u003cdiv style=\"background:#28a745;border-radius:50%;width:16px;height:16px;\n             border:2px solid white;\"\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_f5eb130d36449d785296413459879aa8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2c8d8ac95f8384fc2757f2c2926a1440 = $(`<div id="html_2c8d8ac95f8384fc2757f2c2926a1440" style="width: 100.0%; height: 100.0%;"><b>Linia:</b> 224<br><b>Typ:</b> bus<br><b>Pojazd:</b> 1889<br><b>Prędkość:</b> brak<br><b>Opóźnienie:</b> 208 min<br><b>Czas:</b> 03:18:20</div>`)[0];
+                popup_f5eb130d36449d785296413459879aa8.setContent(html_2c8d8ac95f8384fc2757f2c2926a1440);
+            
+        
+
+        marker_a70e2f8738fd7bdfb0df396ab8851106.bindPopup(popup_f5eb130d36449d785296413459879aa8)
+        ;
+
+        
+    
+    
+            marker_a70e2f8738fd7bdfb0df396ab8851106.bindTooltip(
+                `<div>
+                     Linia 224 (bus)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a70e2f8738fd7bdfb0df396ab8851106.setIcon(div_icon_f5188b4674e939e11179081f0161e044);
+            
+    
+            var poly_line_61e4ea852f52251cbda9a0ac283802f1 = L.polyline(
+                [[52.4002685546875, 16.889299392700195], [52.39973831176758, 16.89134979248047], [52.39899826049805, 16.895729064941406], [52.398250579833984, 16.899700164794922], [52.39765930175781, 16.90130043029785]],
+                {"bubblingMouseEvents": true, "color": "#28a745", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#28a745", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var marker_4d2cff4819a9ba750def479ccf27ed2d = L.marker(
+                [52.420650482177734, 16.96949005126953],
+                {
+}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var div_icon_e7dbeb5a96c0b400b7a49302018a2426 = L.divIcon({
+  "html": "\n        \u003cdiv style=\"background:#28a745;border-radius:50%;width:16px;height:16px;\n             border:2px solid white;\"\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_954d573652e36bef697392414582b7fa = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9a809865103b2080523aba99570f7383 = $(`<div id="html_9a809865103b2080523aba99570f7383" style="width: 100.0%; height: 100.0%;"><b>Linia:</b> 227<br><b>Typ:</b> bus<br><b>Pojazd:</b> 1652<br><b>Prędkość:</b> brak<br><b>Opóźnienie:</b> 178 min<br><b>Czas:</b> 03:18:15</div>`)[0];
+                popup_954d573652e36bef697392414582b7fa.setContent(html_9a809865103b2080523aba99570f7383);
+            
+        
+
+        marker_4d2cff4819a9ba750def479ccf27ed2d.bindPopup(popup_954d573652e36bef697392414582b7fa)
+        ;
+
+        
+    
+    
+            marker_4d2cff4819a9ba750def479ccf27ed2d.bindTooltip(
+                `<div>
+                     Linia 227 (bus)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_4d2cff4819a9ba750def479ccf27ed2d.setIcon(div_icon_e7dbeb5a96c0b400b7a49302018a2426);
+            
+    
+            var poly_line_9ab0d87107df0ecd6e51ad34ef45bd17 = L.polyline(
+                [[52.414161682128906, 16.95693016052246], [52.41693878173828, 16.960399627685547], [52.41939163208008, 16.96221923828125], [52.419578552246094, 16.966800689697266], [52.420650482177734, 16.96949005126953]],
+                {"bubblingMouseEvents": true, "color": "#28a745", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#28a745", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var marker_fbb0fbb04d34df7fa3810aa4843e870c = L.marker(
+                [52.39638900756836, 16.95071029663086],
+                {
+}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var div_icon_432f78fa29edf44bcc8e7c678fb4aacd = L.divIcon({
+  "html": "\n        \u003cdiv style=\"background:#28a745;border-radius:50%;width:16px;height:16px;\n             border:2px solid white;\"\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_4eea9e9b80687317d7cbf9711b141ac0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d7933b974e9cd6d4194e1df461afb4ba = $(`<div id="html_d7933b974e9cd6d4194e1df461afb4ba" style="width: 100.0%; height: 100.0%;"><b>Linia:</b> 211<br><b>Typ:</b> bus<br><b>Pojazd:</b> 1649<br><b>Prędkość:</b> brak<br><b>Opóźnienie:</b> -51 min<br><b>Czas:</b> 03:18:20</div>`)[0];
+                popup_4eea9e9b80687317d7cbf9711b141ac0.setContent(html_d7933b974e9cd6d4194e1df461afb4ba);
+            
+        
+
+        marker_fbb0fbb04d34df7fa3810aa4843e870c.bindPopup(popup_4eea9e9b80687317d7cbf9711b141ac0)
+        ;
+
+        
+    
+    
+            marker_fbb0fbb04d34df7fa3810aa4843e870c.bindTooltip(
+                `<div>
+                     Linia 211 (bus)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_fbb0fbb04d34df7fa3810aa4843e870c.setIcon(div_icon_432f78fa29edf44bcc8e7c678fb4aacd);
+            
+    
+            var poly_line_d3415fbdfc079400816a23a1a71c7c99 = L.polyline(
+                [[52.40251922607422, 16.94342041015625], [52.401390075683594, 16.946659088134766], [52.39937973022461, 16.95216941833496], [52.39683151245117, 16.950969696044922], [52.39638900756836, 16.95071029663086]],
+                {"bubblingMouseEvents": true, "color": "#28a745", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#28a745", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var marker_cf4b8b8e7edf40e10a53fc4f9e93397a = L.marker(
+                [52.46519088745117, 16.916610717773438],
+                {
+}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var div_icon_5ee5a797a6cd3bb6782f4b0fac750d38 = L.divIcon({
+  "html": "\n        \u003cdiv style=\"background:#28a745;border-radius:50%;width:16px;height:16px;\n             border:2px solid white;\"\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_16b45781be290a1cff5b1cc97376d0ae = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e724a19152f3a3d1526a2f8fe5649b4a = $(`<div id="html_e724a19152f3a3d1526a2f8fe5649b4a" style="width: 100.0%; height: 100.0%;"><b>Linia:</b> 215<br><b>Typ:</b> bus<br><b>Pojazd:</b> 1262<br><b>Prędkość:</b> brak<br><b>Opóźnienie:</b> 512 min<br><b>Czas:</b> 03:18:15</div>`)[0];
+                popup_16b45781be290a1cff5b1cc97376d0ae.setContent(html_e724a19152f3a3d1526a2f8fe5649b4a);
+            
+        
+
+        marker_cf4b8b8e7edf40e10a53fc4f9e93397a.bindPopup(popup_16b45781be290a1cff5b1cc97376d0ae)
+        ;
+
+        
+    
+    
+            marker_cf4b8b8e7edf40e10a53fc4f9e93397a.bindTooltip(
+                `<div>
+                     Linia 215 (bus)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_cf4b8b8e7edf40e10a53fc4f9e93397a.setIcon(div_icon_5ee5a797a6cd3bb6782f4b0fac750d38);
+            
+    
+            var poly_line_ae690c472221111eebd1fa9441173ee5 = L.polyline(
+                [[52.46519088745117, 16.916610717773438], [52.46519088745117, 16.916610717773438], [52.46519088745117, 16.916610717773438], [52.46519088745117, 16.916610717773438], [52.46519088745117, 16.916610717773438]],
+                {"bubblingMouseEvents": true, "color": "#28a745", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#28a745", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var marker_2008c7e72f4c8cb133946c8825645f9a = L.marker(
+                [52.45341873168945, 16.927570343017578],
+                {
+}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var div_icon_4ab5c964eb189e8a7360067d710924f8 = L.divIcon({
+  "html": "\n        \u003cdiv style=\"background:#28a745;border-radius:50%;width:16px;height:16px;\n             border:2px solid white;\"\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_5f229ef55ae518d4adca542132570da3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1575f1c8a8c8ad40a4674e15b744e535 = $(`<div id="html_1575f1c8a8c8ad40a4674e15b744e535" style="width: 100.0%; height: 100.0%;"><b>Linia:</b> 218<br><b>Typ:</b> bus<br><b>Pojazd:</b> 1887<br><b>Prędkość:</b> brak<br><b>Opóźnienie:</b> 1 min<br><b>Czas:</b> 03:18:25</div>`)[0];
+                popup_5f229ef55ae518d4adca542132570da3.setContent(html_1575f1c8a8c8ad40a4674e15b744e535);
+            
+        
+
+        marker_2008c7e72f4c8cb133946c8825645f9a.bindPopup(popup_5f229ef55ae518d4adca542132570da3)
+        ;
+
+        
+    
+    
+            marker_2008c7e72f4c8cb133946c8825645f9a.bindTooltip(
+                `<div>
+                     Linia 218 (bus)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_2008c7e72f4c8cb133946c8825645f9a.setIcon(div_icon_4ab5c964eb189e8a7360067d710924f8);
+            
+    
+            var poly_line_e38c13d82d1c429d3a20b9bc342055d5 = L.polyline(
+                [[52.450279235839844, 16.93794059753418], [52.451778411865234, 16.934560775756836], [52.45133972167969, 16.93177032470703], [52.45100021362305, 16.92761993408203], [52.45341873168945, 16.927570343017578]],
+                {"bubblingMouseEvents": true, "color": "#28a745", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#28a745", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var marker_dfe2551f9c442ae62d5919865b888d88 = L.marker(
+                [52.43164825439453, 16.809289932250977],
+                {
+}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var div_icon_1b293fe42789f4450e9f0457046bc0aa = L.divIcon({
+  "html": "\n        \u003cdiv style=\"background:#28a745;border-radius:50%;width:16px;height:16px;\n             border:2px solid white;\"\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_f8522b542d5a21167a64d2d3b30e23e0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_94c9fc88ae2155d66e556023e676cd20 = $(`<div id="html_94c9fc88ae2155d66e556023e676cd20" style="width: 100.0%; height: 100.0%;"><b>Linia:</b> 219<br><b>Typ:</b> bus<br><b>Pojazd:</b> 8316<br><b>Prędkość:</b> brak<br><b>Opóźnienie:</b> -3 min<br><b>Czas:</b> 03:18:15</div>`)[0];
+                popup_f8522b542d5a21167a64d2d3b30e23e0.setContent(html_94c9fc88ae2155d66e556023e676cd20);
+            
+        
+
+        marker_dfe2551f9c442ae62d5919865b888d88.bindPopup(popup_f8522b542d5a21167a64d2d3b30e23e0)
+        ;
+
+        
+    
+    
+            marker_dfe2551f9c442ae62d5919865b888d88.bindTooltip(
+                `<div>
+                     Linia 219 (bus)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_dfe2551f9c442ae62d5919865b888d88.setIcon(div_icon_1b293fe42789f4450e9f0457046bc0aa);
+            
+    
+            var poly_line_49928b308f963e526389ababc5d52848 = L.polyline(
+                [[52.435089111328125, 16.810789108276367], [52.43421936035156, 16.808940887451172], [52.43207931518555, 16.808380126953125], [52.43164825439453, 16.809280395507812], [52.43164825439453, 16.809289932250977]],
+                {"bubblingMouseEvents": true, "color": "#28a745", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#28a745", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var marker_47f1c21c6774929581e3aaeef579fc85 = L.marker(
+                [52.40250015258789, 16.911649703979492],
+                {
+}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var div_icon_f9dbf8a06ff48f99c0191f6fefc20ffc = L.divIcon({
+  "html": "\n        \u003cdiv style=\"background:#28a745;border-radius:50%;width:16px;height:16px;\n             border:2px solid white;\"\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_ca9b3570a63474cfa96f604657ef732d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_debed6c4989340ec254a8d7139387e7b = $(`<div id="html_debed6c4989340ec254a8d7139387e7b" style="width: 100.0%; height: 100.0%;"><b>Linia:</b> 219<br><b>Typ:</b> bus<br><b>Pojazd:</b> 8323<br><b>Prędkość:</b> brak<br><b>Opóźnienie:</b> -10 min<br><b>Czas:</b> 03:18:15</div>`)[0];
+                popup_ca9b3570a63474cfa96f604657ef732d.setContent(html_debed6c4989340ec254a8d7139387e7b);
+            
+        
+
+        marker_47f1c21c6774929581e3aaeef579fc85.bindPopup(popup_ca9b3570a63474cfa96f604657ef732d)
+        ;
+
+        
+    
+    
+            marker_47f1c21c6774929581e3aaeef579fc85.bindTooltip(
+                `<div>
+                     Linia 219 (bus)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_47f1c21c6774929581e3aaeef579fc85.setIcon(div_icon_f9dbf8a06ff48f99c0191f6fefc20ffc);
+            
+    
+            var poly_line_a5f1e7b7a03cb0ad99cb9d295830a675 = L.polyline(
+                [[52.40250015258789, 16.911640167236328], [52.40250015258789, 16.911640167236328], [52.40250015258789, 16.911640167236328], [52.40250015258789, 16.911640167236328], [52.40250015258789, 16.911649703979492]],
+                {"bubblingMouseEvents": true, "color": "#28a745", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#28a745", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var marker_bb2db766b4a01bb1647d3fb94e43cc41 = L.marker(
+                [52.38338851928711, 16.833450317382812],
+                {
+}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var div_icon_2c302f9969d4502ef6ffc251a54a6ca4 = L.divIcon({
+  "html": "\n        \u003cdiv style=\"background:#28a745;border-radius:50%;width:16px;height:16px;\n             border:2px solid white;\"\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_8898c1f9e7e9544899ebe0ed0544a5da = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_60c0706e91d7d3ae2864b3b7d4d4738c = $(`<div id="html_60c0706e91d7d3ae2864b3b7d4d4738c" style="width: 100.0%; height: 100.0%;"><b>Linia:</b> 257<br><b>Typ:</b> bus<br><b>Pojazd:</b> 7021<br><b>Prędkość:</b> brak<br><b>Opóźnienie:</b> -4 min<br><b>Czas:</b> 03:18:20</div>`)[0];
+                popup_8898c1f9e7e9544899ebe0ed0544a5da.setContent(html_60c0706e91d7d3ae2864b3b7d4d4738c);
+            
+        
+
+        marker_bb2db766b4a01bb1647d3fb94e43cc41.bindPopup(popup_8898c1f9e7e9544899ebe0ed0544a5da)
+        ;
+
+        
+    
+    
+            marker_bb2db766b4a01bb1647d3fb94e43cc41.bindTooltip(
+                `<div>
+                     Linia 257 (bus)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_bb2db766b4a01bb1647d3fb94e43cc41.setIcon(div_icon_2c302f9969d4502ef6ffc251a54a6ca4);
+            
+    
+            var poly_line_0c454745209df032d9c70128284504a0 = L.polyline(
+                [[52.38338851928711, 16.833450317382812], [52.38338851928711, 16.833450317382812], [52.38338851928711, 16.833450317382812], [52.38338851928711, 16.833450317382812], [52.38338851928711, 16.833450317382812]],
+                {"bubblingMouseEvents": true, "color": "#28a745", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#28a745", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var marker_2c09a0ba9647ac92fa32d5baaa4588eb = L.marker(
+                [52.38079833984375, 16.879610061645508],
+                {
+}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+    
+            var div_icon_66938aaebfe96fa57fe8166e0103fb0a = L.divIcon({
+  "html": "\n        \u003cdiv style=\"background:#28a745;border-radius:50%;width:16px;height:16px;\n             border:2px solid white;\"\u003e\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+        var popup_d1b5b6b6b1aaabead9edf57e091c2e5d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e38a70a2ba5b2ddff28e60e9949eaae5 = $(`<div id="html_e38a70a2ba5b2ddff28e60e9949eaae5" style="width: 100.0%; height: 100.0%;"><b>Linia:</b> 250<br><b>Typ:</b> bus<br><b>Pojazd:</b> 7020<br><b>Prędkość:</b> brak<br><b>Opóźnienie:</b> -7 min<br><b>Czas:</b> 03:18:10</div>`)[0];
+                popup_d1b5b6b6b1aaabead9edf57e091c2e5d.setContent(html_e38a70a2ba5b2ddff28e60e9949eaae5);
+            
+        
+
+        marker_2c09a0ba9647ac92fa32d5baaa4588eb.bindPopup(popup_d1b5b6b6b1aaabead9edf57e091c2e5d)
+        ;
+
+        
+    
+    
+            marker_2c09a0ba9647ac92fa32d5baaa4588eb.bindTooltip(
+                `<div>
+                     Linia 250 (bus)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_2c09a0ba9647ac92fa32d5baaa4588eb.setIcon(div_icon_66938aaebfe96fa57fe8166e0103fb0a);
+            
+    
+            var poly_line_583ee4eaccc477b1686d0989c7d7a674 = L.polyline(
+                [[52.38079833984375, 16.879610061645508], [52.38079833984375, 16.879610061645508], [52.38079833984375, 16.879610061645508], [52.38079833984375, 16.879610061645508], [52.38079833984375, 16.879610061645508]],
+                {"bubblingMouseEvents": true, "color": "#28a745", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#28a745", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_e08a9f503f5ae7c82c9e056f73d2db9f);
+        
+</script>
+</html><script>setTimeout(()=>location.reload(),30000);</script>
